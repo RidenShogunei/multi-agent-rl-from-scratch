@@ -94,7 +94,7 @@ def train_single_agent(max_samples=200, num_epochs=2):
             epoch_reward += reward
             
             # 环境 step
-            obs, done, info = env.step(response)
+            obs, reward, done, info = env.step(response)
             
             # 进度
             if (step + 1) % 50 == 0:
