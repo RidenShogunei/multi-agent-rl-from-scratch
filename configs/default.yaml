@@ -1,0 +1,42 @@
+# Default Configuration
+model:
+  name: "Qwen2.5-0.5B-Instruct"
+  path: "/home/chenj/models/Qwen2.5-0.5B"
+  torch_dtype: "float16"
+  device: "cuda"
+
+training:
+  num_epochs: 3
+  max_samples: 1000
+  batch_size: 1
+  learning_rate: 1e-4
+  gradient_accumulation_steps: 4
+  max_seq_len: 256
+  max_new_tokens: 128
+  save_steps: 100
+
+lora:
+  r: 8
+  alpha: 16
+  dropout: 0.1
+  target_modules: ["q_proj", "k_proj", "v_proj", "o_proj"]
+
+agent:
+  num_agents: 2
+  num_rounds: 2
+  communication_sparse: true
+  sparse_threshold: 0.3
+
+env:
+  name: "math_debate"
+  dataset_path: "/home/chenj/workspace/MARTI/data/MATH/train.json"
+  max_samples: 1000
+
+grpo:
+  advantage_estimator: "group_norm"
+  gamma: 1.0
+  beta: 0.1
+
+output:
+  dir: "./outputs"
+  experiment_name: "exp_001"
