@@ -72,7 +72,7 @@ class MathDebateEnv(MultiAgentEnv, CommunicationEnv):
         # 预处理：提取最终答案
         processed = []
         for item in data:
-            problem = item.get('problem', '')
+            problem = item.get('prompt', item.get('problem', ''))
             solution = item.get('solution', '')
             answer = item.get('answer', '')
             
@@ -354,7 +354,7 @@ class SingleAgentEnv:
         """获取观察"""
         item = self.data[self.current_idx]
         return {
-            'problem': item['problem'],
+            'problem': item.get('prompt', item.get('problem', '')),
             'solution': item.get('solution', ''),
             'answer': item.get('answer', ''),
             'final_answer': self._extract_answer(item)
