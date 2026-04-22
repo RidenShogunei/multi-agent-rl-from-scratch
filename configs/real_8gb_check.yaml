@@ -1,0 +1,50 @@
+# Real-model smoke config for an 8GB GPU.
+# Uses the actual Qwen checkpoint and actual MATH data, but only a few samples.
+model:
+  name: "Qwen2.5-0.5B-Instruct"
+  path: "/home/chenj/models/Qwen2.5-0.5B"
+  torch_dtype: "float16"
+  device: "cuda"
+
+quantization:
+  load_in_4bit: true
+  bnb_4bit_quant_type: "nf4"
+  bnb_4bit_compute_dtype: "float16"
+  bnb_4bit_use_double_quant: true
+
+training:
+  num_epochs: 1
+  max_samples: 4
+  batch_size: 1
+  learning_rate: 1e-4
+  gradient_accumulation_steps: 4
+  max_seq_len: 160
+  max_new_tokens: 32
+  entropy_coeff: 0.005
+  save_steps: 9999
+
+lora:
+  r: 8
+  alpha: 16
+  dropout: 0.1
+  target_modules: ["q_proj", "k_proj", "v_proj", "o_proj"]
+
+agent:
+  num_agents: 2
+  num_rounds: 2
+  communication_sparse: true
+  sparse_threshold: 0.3
+
+env:
+  name: "math_debate"
+  dataset_path: "/home/chenj/workspace/MARTI/data/MATH/train.json"
+  max_samples: 4
+
+grpo:
+  advantage_estimator: "group_norm"
+  gamma: 1.0
+  beta: 0.1
+
+output:
+  dir: "./outputs"
+  experiment_name: "real_8gb_check"

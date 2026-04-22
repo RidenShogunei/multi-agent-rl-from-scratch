@@ -14,3 +14,4 @@ tqdm>=4.66.0
 # Utilities
 einops>=0.8.0
 accelerate>=0.30.0
+bitsandbytes>=0.48.0

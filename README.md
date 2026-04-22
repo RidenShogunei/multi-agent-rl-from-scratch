@@ -2,6 +2,12 @@
 
 A beginner-friendly project for learning multi-agent reinforcement learning through practice.
 
+## Current Experiment Report
+
+The current version includes a working two-agent QLoRA RL prototype for 8GB GPUs, plus GSM8K/MATH benchmark results.
+
+See: [Project and Experiment Report](docs/PROJECT_EXPERIMENT_REPORT.md)
+
 ## 🎯 Project Goals
 
 1. **Understand** multi-agent RL fundamentals from scratch

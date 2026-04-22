@@ -1,0 +1,12 @@
+[
+  {
+    "problem": "Compute 2+2.",
+    "solution": "2+2=4",
+    "answer": "4"
+  },
+  {
+    "problem": "Compute 3*3.",
+    "solution": "3*3=9",
+    "answer": "9"
+  }
+]

@@ -76,7 +76,7 @@ def main():
     )
     
     print("=" * 60)
-    print("🚀 训练开始")
+    print("Training start")
     print(f"Stage: {args.stage}")
     print(f"Output: {output_dir}")
     print(f"Model: {config['model']['path']}")
@@ -88,6 +88,7 @@ def main():
         model_path=config['model']['path'],
         output_dir=output_dir,
         lora_config=config.get('lora'),
+        quantization_config=config.get('quantization'),
         training_config=config.get('training', {})
     )
     
@@ -104,7 +105,7 @@ def main():
     
     # 打印结果
     print("\n" + "=" * 60)
-    print("✅ 训练完成!")
+    print("Training done")
     print(f"平均奖励: {results.get('avg_reward', 0):.3f}")
     print(f"最佳奖励: {results.get('best_reward', 0):.3f}")
     print(f"总步数: {results.get('total_steps', 0)}")
@@ -118,7 +119,7 @@ def main():
     results_path = os.path.join(output_dir, "results.json")
     with open(results_path, 'w') as f:
         json.dump(results, f, indent=2)
-    print(f"📊 结果已保存: {results_path}")
+    print(f"Results saved: {results_path}")
 
 
 if __name__ == "__main__":
